@@ -132,10 +132,10 @@ spec:
 # prioritized findings per workload
 kubectl get vas -A
 kubectl get vas -A -l vexr.io/highest=P1
-kubectl get vas -n shop replicaset-web-7d9f-nginx -o yaml
+kubectl get vas -n foo bar-nginx -o yaml
 
 # mark a namespace as critical (one priority step more urgent) or as low
-kubectl label namespace shop vexr.io/criticality=high
+kubectl label namespace foo vexr.io/criticality=high
 ```
 
 Alerts, metrics and the options to silence findings (Alertmanager silences, OpenVEX, exceptions)
