@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.1.3]
+
+<!-- generated:start -->
+### Dependencies
+
+- update ghcr.io/sfotiadis/vexr docker tag to v0.1.3
+
+### Other
+
+- Update README.md
+<!-- generated:end -->
+
 ## [0.1.2]
 
 - **security:** updated the vexr image to `0.1.1` (dependency updates: Kubernetes client libraries,
