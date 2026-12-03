@@ -8,7 +8,7 @@ metadata:
 spec:
   images:
     - major: 16
-      image: timescale/timescaledb-ha:pg16.16-ts2.32.2-r633.1
+      image: timescale/timescaledb-ha:pg16.16-ts2.32.2-r634.1
     - major: 18
       image: timescale/timescaledb-ha:pg18.7-ts2.32.2-r633.1
 {{ end }}
