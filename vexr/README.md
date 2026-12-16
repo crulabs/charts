@@ -84,7 +84,7 @@ spec:
 | Parameter | Description | Default |
 |---|---|---|
 | `image.repository` | Image repository | `ghcr.io/sfotiadis/vexr` |
-| `image.tag` | Image tag | `0.1.1` |
+| `image.tag` | Image tag | `0.2.3` |
 | `image.digest` | Image digest, takes precedence over the tag | `""` |
 | `image.pullPolicy` | Image pull policy | `IfNotPresent` |
 | `imagePullSecrets` | Image pull secrets | `[]` |
