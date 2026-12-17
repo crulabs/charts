@@ -10,5 +10,5 @@ spec:
     - major: 16
       image: timescale/timescaledb-ha:pg16.16-ts2.32.3-r642.1
     - major: 18
-      image: timescale/timescaledb-ha:pg18.7-ts2.32.3-r641.2
+      image: timescale/timescaledb-ha:pg18.7-ts2.32.3-r642.1
 {{ end }}
