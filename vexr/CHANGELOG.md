@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.1.7]
+
+<!-- generated:start -->
+### Dependencies
+
+- update ghcr.io/sfotiadis/vexr docker tag to v0.2.4
+
+### Other
+
+- Update README.md
+- Update README.md
+<!-- generated:end -->
+
 ## [0.1.6]
 
 <!-- generated:start -->
