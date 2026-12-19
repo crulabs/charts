@@ -1,5 +1,14 @@
 # Changelog
 
+## [3.1.9]
+
+<!-- generated:start -->
+### Dependencies
+
+- update timescale/timescaledb-ha docker tag to pg18.7-ts2.32.3-r642.1 ([TimescaleDB 2.32.3 release notes](https://github.com/timescale/timescaledb/releases/tag/2.32.3))
+- update timescale/timescaledb-ha docker tag to pg16.16-ts2.32.3-r642.1 ([TimescaleDB 2.32.3 release notes](https://github.com/timescale/timescaledb/releases/tag/2.32.3))
+<!-- generated:end -->
+
 ## [3.1.8]
 
 <!-- generated:start -->
