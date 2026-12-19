@@ -40,6 +40,25 @@ SUBJECT = re.compile(r"^(?P<type>[a-z]+)(?:\((?P<scope>[^)]*)\))?(?P<bang>!)?: (
 # Renovate: "update <dep> docker tag to <version>" -> keep only the newest
 # update per dependency and major line (e.g. pg16 and pg18 are kept apart)
 DEP_UPDATE = re.compile(r"^(?P<dep>update .+?) to v?(?P<line>\D*\d+)\S*$")
+# Body line of a grouped Renovate commit (commitBody in renovate.json)
+GROUP_UPDATE = re.compile(r"^- (?P<desc>update \S+ docker tag to \S+)$")
+# Renovate image update, for the link to the release notes
+IMAGE_UPDATE = re.compile(r"^update (?P<image>\S+) docker tag to (?P<tag>\S+)$")
+# image -> (pattern that extracts the release version from the tag, link text,
+# release notes URL); {version} is the version the pattern extracted
+RELEASE_NOTES = {
+    "ghcr.io/sfotiadis/vexr": (
+        re.compile(r"^v?(?P<version>\d+\.\d+\.\d+)$"),
+        "release notes",
+        "https://github.com/sfotiadis/vexr/releases/tag/v{version}",
+    ),
+    # pg18.7-ts2.32.3-r642.1: the TimescaleDB release is 2.32.3
+    "timescale/timescaledb-ha": (
+        re.compile(r"-ts(?P<version>\d+\.\d+\.\d+)-"),
+        "TimescaleDB {version} release notes",
+        "https://github.com/timescale/timescaledb/releases/tag/{version}",
+    ),
+}
 
 
 def git(*args: str) -> str:
@@ -65,12 +84,43 @@ def previous_tag(name: str, version: str) -> str | None:
     return f"{name}-{max(older, key=version_key)}" if older else None
 
 
+def expand(subject: str, body: str) -> list[str]:
+    """A grouped Renovate commit lists its updates in the body ("- update <dep>
+    docker tag to <version>"): each of them becomes a subject of its own, so the
+    changelog keeps the versions. Any other commit stays as it is."""
+    m = SUBJECT.match(subject)
+    if not m or m["scope"] != "deps":
+        return [subject]
+    prefix = subject[: m.start("desc")]
+    updates = [f"{prefix}{u['desc']}" for line in body.splitlines() if (u := GROUP_UPDATE.match(line.strip()))]
+    return updates or [subject]
+
+
 def commits(chart_dir: Path, name: str, since: str | None, refs: list[str]) -> list[str]:
     revs = ["HEAD", *refs] + ([f"^{since}"] if since else [])
-    subjects = git("log", "--no-merges", "--format=%s", *revs, "--", str(chart_dir)).splitlines()
+    log = git("log", "--no-merges", "--format=%x1e%s%x1f%b", *revs, "--", str(chart_dir))
     # Skip the release bump itself and changelog commits of this workflow.
     skip = re.compile(rf"^(chore|docs)(\({re.escape(name)}\))?: (release|update changelog)\b")
-    return [s for s in subjects if s.strip() and not skip.match(s)]
+    subjects = []
+    for entry in log.split("\x1e")[1:]:
+        subject, _, body = entry.partition("\x1f")
+        subject = subject.strip()
+        if subject and not skip.match(subject):
+            subjects += expand(subject, body)
+    return subjects
+
+
+def with_release_notes(desc: str) -> str:
+    """Appends the link to the release notes to an image update in RELEASE_NOTES."""
+    m = IMAGE_UPDATE.match(desc)
+    if not m or m["image"] not in RELEASE_NOTES:
+        return desc
+    pattern, text, url = RELEASE_NOTES[m["image"]]
+    v = pattern.search(m["tag"])
+    if not v:
+        return desc
+    version = v["version"]
+    return f"{desc} ([{text.format(version=version)}]({url.format(version=version)}))"
 
 
 def render(subjects: list[str], name: str) -> str:
@@ -89,6 +139,7 @@ def render(subjects: list[str], name: str) -> str:
             if key in seen_deps:
                 continue  # an older update of the same dependency and line
             seen_deps.add(key)
+            desc = with_release_notes(desc)
         entry = desc if scope in ("", name, "deps") else f"**{scope}:** {desc}"
         if m["bang"]:
             breaking.append(entry)

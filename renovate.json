@@ -64,6 +64,20 @@
       "description": "Update the vexr image tag and the appVersion of the chart in one pull request",
       "matchPackageNames": ["ghcr.io/sfotiadis/vexr"],
       "groupName": "vexr"
+    },
+    {
+      "description": "Update all major lines of an ImageCatalog in one pull request. The commit body lists every update, changelog.py turns each line into a changelog entry.",
+      "matchFileNames": ["cnpg-cluster/templates/imagecatalog*"],
+      "matchPackageNames": ["timescale/timescaledb-ha"],
+      "groupName": "timescaledb-ha image catalog",
+      "commitBody": "{{#each upgrades}}- update {{{depName}}} docker tag to {{{newValue}}}\n{{/each}}"
+    },
+    {
+      "description": "Update all major lines of an ImageCatalog in one pull request. The commit body lists every update, changelog.py turns each line into a changelog entry.",
+      "matchFileNames": ["cnpg-cluster/templates/imagecatalog*"],
+      "matchPackageNames": ["ghcr.io/cloudnative-pg/postgresql"],
+      "groupName": "postgresql image catalog",
+      "commitBody": "{{#each upgrades}}- update {{{depName}}} docker tag to {{{newValue}}}\n{{/each}}"
     }
   ]
 }
