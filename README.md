@@ -11,6 +11,16 @@ Helm charts for the CruLabs cluster.
 | [tenant-access](./tenant-access)       | Manages cross-tenant and user RBAC bindings              |
 | [vexr](./vexr)         | Prioritizes Trivy vulnerability reports (P1-P4) and alerts via Prometheus |
 
+## Architecture Decisions
+
+Significant decisions are documented as [Architecture Decision Records](https://adr.github.io/) in [`docs/adr/`](./docs/adr).
+
+| ADR | Decision |
+|-----|----------|
+| [ADR-0001](docs/adr/0001-cnpg-cluster-wrapper-chart.md) | A dedicated `cnpg-cluster` chart as the golden path for databases |
+
+Related: [homelab-gitops ADR-0001](https://github.com/sfotiadis/homelab-gitops/blob/main/docs/adr/0001-cloudnativepg-as-postgresql-standard.md) (CloudNativePG as the PostgreSQL standard)
+
 ## Registry
 
 Charts are published as OCI artifacts to `oci://ghcr.io/crulabs/charts/<chart>`, e.g. `oci://ghcr.io/crulabs/charts/cnpg-cluster`.
