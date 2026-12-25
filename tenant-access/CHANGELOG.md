@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.8]
+
+<!-- generated:start -->
+### Dependencies
+
+- update alpine/k8s docker tag to v1.38.0
+<!-- generated:end -->
+
 ## [0.1.7]
 
 <!-- generated:start -->
