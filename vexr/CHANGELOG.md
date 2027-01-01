@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.8]
+
+<!-- generated:start -->
+### Dependencies
+
+- update ghcr.io/sfotiadis/vexr docker tag to v0.2.5 ([release notes](https://github.com/sfotiadis/vexr/releases/tag/v0.2.5))
+<!-- generated:end -->
+
 ## [0.1.7]
 
 <!-- generated:start -->
